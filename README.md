@@ -42,6 +42,12 @@ All user data persists across upgrades under `%LocalAppData%\WakeUpByBipin\`:
 
 ## Installer & Deployment
 
+Pre-built standalone executables (no .NET SDK or source code needed on Windows 10/11 x64):
+- **Portable (single file, no install):** `releases/WakeUp-Portable-1.0.0-x64.exe` — double-click to run anywhere.
+- **Setup Installer:** Available in GitHub Releases (`WakeUp-Setup-1.0.0-x64.exe`) — adds Desktop & Start Menu shortcuts, optional Windows startup, and clean uninstall.
+
+To rebuild from source:
+
 ```powershell
 # Publish self-contained win-x64 build and compile Inno Setup installer (if installed)
 .\scripts\publish.ps1

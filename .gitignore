@@ -5,6 +5,7 @@ publish/
 installer/output/
 TestResults/
 *.exe
+!releases/WakeUp-Portable-*.exe
 *.dll
 *.pdb
 
