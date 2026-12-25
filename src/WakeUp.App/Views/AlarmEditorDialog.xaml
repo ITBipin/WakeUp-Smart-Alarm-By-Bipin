@@ -1,0 +1,263 @@
+<Window x:Class="WakeUp.App.Views.AlarmEditorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:WakeUp.App.Controls"
+        Title="{Binding DialogTitle}"
+        Width="660" Height="740"
+        MinWidth="580" MinHeight="640"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResizeWithGrip"
+        Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{StaticResource AppFont}">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+            <TextBlock Text="{Binding DialogTitle}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Schedule an alarm and attach an official YouTube song or video." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Body -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+            <StackPanel>
+                <!-- Title -->
+                <TextBlock Text="ALARM TITLE" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,6"/>
+                <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource ModernTextBoxStyle}"
+                         Margin="0,0,0,16"/>
+
+                <!-- Date & Time Card -->
+                <Border Style="{StaticResource ElevatedCardStyle}" Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.1*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="1.4*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="DATE" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,6"/>
+                            <DatePicker SelectedDate="{Binding AlarmDate}" Height="36" FontSize="13"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="TIME" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,6"/>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <!-- 12-Hour -->
+                                <ComboBox ItemsSource="{Binding Hours12}" SelectedItem="{Binding Hour12}"
+                                          Width="68" Height="36" FontSize="14"
+                                          Visibility="{Binding IsTwelveHour, Converter={StaticResource BoolToVis}}"/>
+                                <!-- 24-Hour -->
+                                <ComboBox ItemsSource="{Binding Hours24}" SelectedItem="{Binding Hour24}"
+                                          Width="68" Height="36" FontSize="14"
+                                          Visibility="{Binding IsTwentyFourHour, Converter={StaticResource BoolToVis}}"/>
+
+                                <TextBlock Text=":" FontSize="20" FontWeight="Bold" Margin="8,0" VerticalAlignment="Center"/>
+
+                                <ComboBox ItemsSource="{Binding Minutes}" SelectedItem="{Binding Minute}"
+                                          Width="68" Height="36" FontSize="14"
+                                          ItemStringFormat="{}{0:00}"/>
+
+                                <ComboBox ItemsSource="{Binding AmPmOptions}" SelectedItem="{Binding AmPm}"
+                                          Width="68" Height="36" FontSize="13" Margin="10,0,0,0"
+                                          Visibility="{Binding IsTwelveHour, Converter={StaticResource BoolToVis}}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Repeat Options -->
+                <TextBlock Text="REPEAT SCHEDULE" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                <WrapPanel Margin="0,0,0,10">
+                    <RadioButton Content="Once" Margin="0,0,14,6" Foreground="{DynamicResource TextPrimaryBrush}"
+                                 IsChecked="{Binding RepeatType, Converter={StaticResource EnumEqBool}, ConverterParameter=Once}"/>
+                    <RadioButton Content="Daily" Margin="0,0,14,6" Foreground="{DynamicResource TextPrimaryBrush}"
+                                 IsChecked="{Binding RepeatType, Converter={StaticResource EnumEqBool}, ConverterParameter=Daily}"/>
+                    <RadioButton Content="Weekdays" Margin="0,0,14,6" Foreground="{DynamicResource TextPrimaryBrush}"
+                                 IsChecked="{Binding RepeatType, Converter={StaticResource EnumEqBool}, ConverterParameter=Weekdays}"/>
+                    <RadioButton Content="Weekends" Margin="0,0,14,6" Foreground="{DynamicResource TextPrimaryBrush}"
+                                 IsChecked="{Binding RepeatType, Converter={StaticResource EnumEqBool}, ConverterParameter=Weekends}"/>
+                    <RadioButton Content="Custom" Margin="0,0,0,6" Foreground="{DynamicResource TextPrimaryBrush}"
+                                 IsChecked="{Binding RepeatType, Converter={StaticResource EnumEqBool}, ConverterParameter=Custom}"/>
+                </WrapPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16"
+                            Visibility="{Binding IsCustomRepeat, Converter={StaticResource BoolToVis}}">
+                    <ToggleButton Content="Mon" Style="{StaticResource DayChipStyle}" IsChecked="{Binding Mon}"/>
+                    <ToggleButton Content="Tue" Style="{StaticResource DayChipStyle}" IsChecked="{Binding Tue}"/>
+                    <ToggleButton Content="Wed" Style="{StaticResource DayChipStyle}" IsChecked="{Binding Wed}"/>
+                    <ToggleButton Content="Thu" Style="{StaticResource DayChipStyle}" IsChecked="{Binding Thu}"/>
+                    <ToggleButton Content="Fri" Style="{StaticResource DayChipStyle}" IsChecked="{Binding Fri}"/>
+                    <ToggleButton Content="Sat" Style="{StaticResource DayChipStyle}" IsChecked="{Binding Sat}"/>
+                    <ToggleButton Content="Sun" Style="{StaticResource DayChipStyle}" IsChecked="{Binding Sun}"/>
+                </StackPanel>
+
+                <!-- YouTube Music Integration -->
+                <Border Style="{StaticResource ElevatedCardStyle}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="YOUTUBE SONG / VIDEO URL" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="Optional • fallback sound used if offline" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0"
+                                     Text="{Binding YouTubeUrl, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     ToolTip="https://www.youtube.com/watch?v=VIDEO_ID"/>
+                            <Button Grid.Column="1"
+                                    Content="Validate"
+                                    Command="{Binding ValidateYouTubeCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="8,0,0,0"
+                                    Padding="16,8"/>
+                        </Grid>
+
+                        <TextBlock Text="{Binding YouTubeStatusMessage}"
+                                   FontSize="12"
+                                   Margin="0,8,0,0"
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding YouTubeStatusMessage, Converter={StaticResource NullToVis}}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding YouTubeIsError}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <!-- Metadata Preview Card -->
+                        <Grid Margin="0,10,0,0" Visibility="{Binding YouTubeVideoTitle, Converter={StaticResource NullToVis}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="104"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" CornerRadius="8" ClipToBounds="True" Height="58" Background="#000000">
+                                <Image Source="{Binding YouTubeThumbnailUrl}" Stretch="UniformToFill"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding YouTubeVideoTitle}" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="Official YouTube Embedded Player" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                            </StackPanel>
+
+                            <Button Grid.Column="2"
+                                    Command="{Binding TogglePreviewCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    VerticalAlignment="Center">
+                                <TextBlock>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="▶ Preview"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsPreviewOpen}" Value="True">
+                                                    <Setter Property="Text" Value="■ Hide"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Button>
+                        </Grid>
+
+                        <!-- Embedded WebView2 Song Preview -->
+                        <Border Margin="0,12,0,0"
+                                Height="200"
+                                CornerRadius="10"
+                                ClipToBounds="True"
+                                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                BorderThickness="1"
+                                Visibility="{Binding IsPreviewOpen, Converter={StaticResource BoolToVis}}">
+                            <controls:YouTubePlayerHost x:Name="PreviewPlayer"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Volume & Snooze -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource ElevatedCardStyle}">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,8">
+                                <TextBlock Text="VOLUME" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}"/>
+                                <TextBlock Text="{Binding Volume, StringFormat={}{0}%}" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Slider Value="{Binding Volume}" Style="{StaticResource ModernSliderStyle}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource ElevatedCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="SNOOZE DURATION" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                            <WrapPanel>
+                                <RadioButton Content="5m" Margin="0,0,10,4" Foreground="{DynamicResource TextPrimaryBrush}"
+                                             IsChecked="{Binding SnoozePreset, Converter={StaticResource IntEqBool}, ConverterParameter=5}"/>
+                                <RadioButton Content="10m" Margin="0,0,10,4" Foreground="{DynamicResource TextPrimaryBrush}"
+                                             IsChecked="{Binding SnoozePreset, Converter={StaticResource IntEqBool}, ConverterParameter=10}"/>
+                                <RadioButton Content="15m" Margin="0,0,10,4" Foreground="{DynamicResource TextPrimaryBrush}"
+                                             IsChecked="{Binding SnoozePreset, Converter={StaticResource IntEqBool}, ConverterParameter=15}"/>
+                                <RadioButton Content="Custom" Margin="0,0,0,4" Foreground="{DynamicResource TextPrimaryBrush}"
+                                             IsChecked="{Binding SnoozePreset, Converter={StaticResource IntEqBool}, ConverterParameter=0}"/>
+                            </WrapPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0"
+                                        Visibility="{Binding IsCustomSnooze, Converter={StaticResource BoolToVis}}">
+                                <TextBox Text="{Binding SnoozeDuration, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource ModernTextBoxStyle}" Width="72" Padding="8,4"/>
+                                <TextBlock Text="minutes" VerticalAlignment="Center" Margin="8,0,0,0"
+                                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Enabled Switch -->
+                <CheckBox IsChecked="{Binding IsEnabled}"
+                          Style="{StaticResource ToggleSwitchStyle}"
+                          Content="Enable alarm immediately"
+                          Foreground="{DynamicResource TextPrimaryBrush}"
+                          FontSize="13" Margin="4,4,0,8"/>
+
+                <!-- Validation Error -->
+                <Border Background="{DynamicResource DangerSoftBrush}"
+                        CornerRadius="10"
+                        Padding="12,10"
+                        Margin="0,6,0,0"
+                        Visibility="{Binding ValidationError, Converter={StaticResource NullToVis}}">
+                    <TextBlock Text="{Binding ValidationError}" Foreground="{DynamicResource DangerBrush}" FontSize="12" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Grid Grid.Row="2" Margin="0,18,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" Command="{Binding CancelCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,10,0" Padding="20,10"/>
+                <Button Content="Save Alarm" Command="{Binding SaveCommand}" Style="{StaticResource PrimaryButtonStyle}" Padding="26,10"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

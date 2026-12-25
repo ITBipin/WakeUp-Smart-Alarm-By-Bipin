@@ -1,0 +1,31 @@
+<UserControl x:Class="WakeUp.App.Controls.YouTubePlayerHost"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf">
+    <Grid Background="#000000">
+        <wv2:WebView2 x:Name="Browser"
+                      DefaultBackgroundColor="#FF0D1117"/>
+        <Border x:Name="StatusOverlay"
+                Background="#CC0D1117"
+                Visibility="Collapsed"
+                Padding="16">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock x:Name="StatusOverlayTitle"
+                           Text="Loading YouTube player..."
+                           Foreground="#F0F6FC"
+                           FontSize="15"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"/>
+                <TextBlock x:Name="StatusOverlaySubtitle"
+                           Text=""
+                           Foreground="#9BA7B4"
+                           FontSize="12"
+                           Margin="0,6,0,0"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,53 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{8B5E7D20-0F3C-4B8F-9A41-2C6F9D8E1A01}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{8B5E7D20-0F3C-4B8F-9A41-2C6F9D8E1A02}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WakeUp.Core", "src\WakeUp.Core\WakeUp.Core.csproj", "{11111111-1111-4111-8111-111111111101}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WakeUp.Application", "src\WakeUp.Application\WakeUp.Application.csproj", "{11111111-1111-4111-8111-111111111102}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WakeUp.Infrastructure", "src\WakeUp.Infrastructure\WakeUp.Infrastructure.csproj", "{11111111-1111-4111-8111-111111111103}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WakeUp.App", "src\WakeUp.App\WakeUp.App.csproj", "{11111111-1111-4111-8111-111111111104}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WakeUp.Tests", "tests\WakeUp.Tests\WakeUp.Tests.csproj", "{11111111-1111-4111-8111-111111111105}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{11111111-1111-4111-8111-111111111101}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11111111-1111-4111-8111-111111111101}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11111111-1111-4111-8111-111111111101}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11111111-1111-4111-8111-111111111101}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11111111-1111-4111-8111-111111111102}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11111111-1111-4111-8111-111111111102}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11111111-1111-4111-8111-111111111102}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11111111-1111-4111-8111-111111111102}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11111111-1111-4111-8111-111111111103}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11111111-1111-4111-8111-111111111103}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11111111-1111-4111-8111-111111111103}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11111111-1111-4111-8111-111111111103}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11111111-1111-4111-8111-111111111104}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11111111-1111-4111-8111-111111111104}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11111111-1111-4111-8111-111111111104}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11111111-1111-4111-8111-111111111104}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11111111-1111-4111-8111-111111111105}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11111111-1111-4111-8111-111111111105}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11111111-1111-4111-8111-111111111105}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11111111-1111-4111-8111-111111111105}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{11111111-1111-4111-8111-111111111101} = {8B5E7D20-0F3C-4B8F-9A41-2C6F9D8E1A01}
+		{11111111-1111-4111-8111-111111111102} = {8B5E7D20-0F3C-4B8F-9A41-2C6F9D8E1A01}
+		{11111111-1111-4111-8111-111111111103} = {8B5E7D20-0F3C-4B8F-9A41-2C6F9D8E1A01}
+		{11111111-1111-4111-8111-111111111104} = {8B5E7D20-0F3C-4B8F-9A41-2C6F9D8E1A01}
+		{11111111-1111-4111-8111-111111111105} = {8B5E7D20-0F3C-4B8F-9A41-2C6F9D8E1A02}
+	EndGlobalSection
+EndGlobal
